@@ -32,14 +32,14 @@ func (e *proxyNotFoundError) Error() string {
 
 func (s *reverseProxyService) listProxies(ctx context.Context) ([]proxyView, []paramsDiagnostic, error) {
 	if s.params == nil {
-		return nil, nil, fmt.Errorf("reverse-proxy Params client is not configured")
+		return nil, nil, fmt.Errorf("revproxy Params client is not configured")
 	}
 	s.updateMu.Lock()
 	defer s.updateMu.Unlock()
 
 	params, err := s.params.Params(ctx)
 	if err != nil {
-		return nil, nil, fmt.Errorf("read reverse-proxy Params: %w", err)
+		return nil, nil, fmt.Errorf("read revproxy Params: %w", err)
 	}
 	configs, diagnostics := parseProxyParams(params)
 	s.configs = make(map[string]proxyConfig, len(configs))
@@ -65,7 +65,7 @@ func (s *reverseProxyService) updateProxy(ctx context.Context, config proxyConfi
 
 func (s *reverseProxyService) saveProxy(ctx context.Context, config proxyConfig, create bool) (proxyView, error) {
 	if s.params == nil || s.registrar == nil {
-		return proxyView{}, fmt.Errorf("reverse-proxy service dependencies are not configured")
+		return proxyView{}, fmt.Errorf("revproxy service dependencies are not configured")
 	}
 	config = cloneProxy(config)
 	if err := validateProxy(&config); err != nil {
@@ -76,7 +76,7 @@ func (s *reverseProxyService) saveProxy(ctx context.Context, config proxyConfig,
 	defer s.updateMu.Unlock()
 	params, err := s.params.Params(ctx)
 	if err != nil {
-		return proxyView{}, fmt.Errorf("read reverse-proxy Params: %w", err)
+		return proxyView{}, fmt.Errorf("read revproxy Params: %w", err)
 	}
 	current, _ := parseProxyParams(params)
 	existing, found := findProxy(current, config.Name)
@@ -97,7 +97,7 @@ func (s *reverseProxyService) saveProxy(ctx context.Context, config proxyConfig,
 	}
 	patch := arupa.ParamsPatch{Set: encoded, Delete: proxyParamKeys(params, config.Name)}
 	if err := s.params.PatchParams(ctx, patch); err != nil {
-		return proxyView{}, fmt.Errorf("update reverse-proxy Params: %w", err)
+		return proxyView{}, fmt.Errorf("update revproxy Params: %w", err)
 	}
 	if found {
 		s.unregisterProxy(ctx, existing)
@@ -110,7 +110,7 @@ func (s *reverseProxyService) saveProxy(ctx context.Context, config proxyConfig,
 
 func (s *reverseProxyService) deleteProxy(ctx context.Context, name string) error {
 	if s.params == nil || s.registrar == nil {
-		return fmt.Errorf("reverse-proxy service dependencies are not configured")
+		return fmt.Errorf("revproxy service dependencies are not configured")
 	}
 	name = strings.TrimSpace(name)
 	if err := validateProxyName(name); err != nil {
@@ -121,7 +121,7 @@ func (s *reverseProxyService) deleteProxy(ctx context.Context, name string) erro
 	defer s.updateMu.Unlock()
 	params, err := s.params.Params(ctx)
 	if err != nil {
-		return fmt.Errorf("read reverse-proxy Params: %w", err)
+		return fmt.Errorf("read revproxy Params: %w", err)
 	}
 	configs, _ := parseProxyParams(params)
 	existing, found := findProxy(configs, name)
@@ -130,7 +130,7 @@ func (s *reverseProxyService) deleteProxy(ctx context.Context, name string) erro
 		return &proxyNotFoundError{name: name}
 	}
 	if err := s.params.PatchParams(ctx, arupa.ParamsPatch{Delete: keys}); err != nil {
-		return fmt.Errorf("delete reverse-proxy Params: %w", err)
+		return fmt.Errorf("delete revproxy Params: %w", err)
 	}
 	if found {
 		s.unregisterProxy(ctx, existing)
@@ -142,14 +142,14 @@ func (s *reverseProxyService) deleteProxy(ctx context.Context, name string) erro
 
 func (s *reverseProxyService) checkProxy(ctx context.Context, name string) (proxyView, error) {
 	if s.params == nil || s.registrar == nil {
-		return proxyView{}, fmt.Errorf("reverse-proxy service dependencies are not configured")
+		return proxyView{}, fmt.Errorf("revproxy service dependencies are not configured")
 	}
 	name = strings.TrimSpace(name)
 	s.updateMu.Lock()
 	defer s.updateMu.Unlock()
 	params, err := s.params.Params(ctx)
 	if err != nil {
-		return proxyView{}, fmt.Errorf("read reverse-proxy Params: %w", err)
+		return proxyView{}, fmt.Errorf("read revproxy Params: %w", err)
 	}
 	configs, _ := parseProxyParams(params)
 	config, found := findProxy(configs, name)

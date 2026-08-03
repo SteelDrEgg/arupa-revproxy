@@ -1,5 +1,5 @@
 {
-  "name": "@arupa/reverse-proxy",
+  "name": "@arupa/revproxy",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -10,6 +10,7 @@
     "dev": "vite dev"
   },
   "devDependencies": {
+    "@iconify-svelte/mynaui": "1.0.5",
     "@inlang/paraglide-js": "^2.23.0",
     "@sveltejs/adapter-static": "3.0.10",
     "@sveltejs/kit": "2.70.1",

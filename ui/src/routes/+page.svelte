@@ -1,13 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import AppHeader from '$lib/components/AppHeader.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import ProxyEditor from '$lib/components/ProxyEditor.svelte';
 	import ProxyList from '$lib/components/ProxyList.svelte';
 	import * as m from '$lib/paraglide/messages.js';
-	import type { Locale } from '$lib/paraglide/runtime.js';
 	import { checkProxy, createProxy, deleteProxy, loadProxies, updateProxy } from '$lib/utils/api';
-	import { availableLanguages, changeLocale, initializeLocale, locale } from '$lib/utils/locale';
+	import { initializeLocale, locale } from '$lib/utils/locale';
 	import { getTheme, setTheme, subscribeTheme } from '$lib/utils/preferences';
 	import {
 		cloneProxy,
@@ -27,8 +25,6 @@
 	let noticeKind: 'success' | 'warning' | 'error' = $state('success');
 	let mode: ViewMode = $state('list');
 	let editing: ProxyConfig = $state(newProxy());
-	let darkTheme = $state(false);
-	let selectedLanguage: Locale = $derived($locale);
 	let localeOptions = $derived({ locale: $locale });
 
 	function showNotice(message: string, kind: 'success' | 'warning' | 'error' = 'success') {
@@ -110,20 +106,11 @@
 		}
 	}
 
-	function changeLanguage(candidate: string) {
-		const language = availableLanguages.find(({ code }) => code === candidate);
-		if (language) changeLocale(language.code);
-	}
-
-	function changeTheme(enabled: boolean) {
-		darkTheme = setTheme(enabled ? 'dark' : 'light') === 'dark';
-	}
-
 	onMount(() => {
 		const disconnectLocale = initializeLocale();
-		darkTheme = setTheme(getTheme()) === 'dark';
+		setTheme(getTheme());
 		const unsubscribeTheme = subscribeTheme((theme) => {
-			darkTheme = setTheme(theme) === 'dark';
+			setTheme(theme);
 		});
 		void refresh();
 		return () => {
@@ -139,25 +126,22 @@
 </svelte:head>
 
 <div class="min-h-screen bg-base-200 text-base-content">
-	<AppHeader
-		{darkTheme}
-		{selectedLanguage}
-		languages={availableLanguages}
-		showBack={mode !== 'list'}
-		onThemeChange={changeTheme}
-		onLanguageChange={changeLanguage}
-		onNew={openNew}
-		onBack={backToList}
-	/>
-
 	{#if mode === 'list'}
-		<main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-9 lg:px-8">
-			<div class="mb-6 flex items-end justify-between gap-4">
-				<div>
-					<h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{m.product_name({}, localeOptions)}</h1>
-					{#if !loading}<p class="mt-1 text-sm text-base-content/55">{m.proxy_count({ count: proxies.length }, localeOptions)}</p>{/if}
+		<main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+			<section class="mb-7 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+				<div class="max-w-2xl">
+					<div class="mb-3 flex items-center gap-2 text-sm font-medium text-primary">
+						<Icon name="route" size={17} />
+						{m.proxy_count({ count: proxies.length }, localeOptions)}
+					</div>
+					<h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{m.product_name({}, localeOptions)}</h1>
+					<p class="mt-3 max-w-xl text-base leading-7 text-base-content/60">{m.product_subtitle({}, localeOptions)}</p>
 				</div>
-			</div>
+				<button class="btn btn-primary self-start gap-2 sm:self-auto" type="button" onclick={openNew}>
+					<Icon name="plus" size={18} />
+					{m.new_proxy({}, localeOptions)}
+				</button>
+			</section>
 
 			{#if notice}
 				<div class="alert mb-5" class:alert-success={noticeKind === 'success'} class:alert-warning={noticeKind === 'warning'} class:alert-error={noticeKind === 'error'} role="status">
@@ -171,7 +155,7 @@
 			{/if}
 
 			{#if diagnostics.length > 0}
-				<div class="collapse-arrow collapse surface mb-5">
+				<div class="collapse-arrow collapse card-border mb-5 bg-base-100 shadow-sm">
 					<input type="checkbox" />
 					<div class="collapse-title flex items-center gap-2 font-bold"><Icon name="warning" size={18} /> {m.params_diagnostics({}, localeOptions)}</div>
 					<div class="collapse-content">
@@ -186,7 +170,7 @@
 			{/if}
 
 			{#if loading}
-				<div class="surface grid min-h-80 place-items-center">
+				<div class="card card-border grid min-h-80 place-items-center bg-base-100 shadow-sm">
 					<div class="text-center text-sm text-base-content/60"><span class="loading loading-spinner loading-lg mb-3 block text-primary"></span>{m.loading({}, localeOptions)}</div>
 				</div>
 			{:else}

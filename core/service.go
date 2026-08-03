@@ -13,10 +13,10 @@ import (
 )
 
 const (
-	serviceName       = "reverse-proxy"
-	proxiesAPIPath    = "/reverse-proxy/api/proxies"
-	checkAPIPath      = "/reverse-proxy/api/check"
-	entryRoutePath    = "/reverse-proxy/pages/"
+	serviceName       = "revproxy"
+	proxiesAPIPath    = "/revproxy/api/proxies"
+	checkAPIPath      = "/revproxy/api/check"
+	entryRoutePath    = "/revproxy/pages/"
 	proxyTransportTag = "managed-proxy."
 )
 
@@ -50,7 +50,7 @@ func newReverseProxyService() *reverseProxyService {
 
 func (s *reverseProxyService) configure(ctx context.Context) error {
 	if s.registrar == nil {
-		return fmt.Errorf("reverse-proxy: resource registrar is not configured")
+		return fmt.Errorf("revproxy: resource registrar is not configured")
 	}
 
 	for _, transport := range []arupa.Transport{
@@ -76,7 +76,7 @@ func (s *reverseProxyService) configure(ctx context.Context) error {
 	}
 	s.registerConfiguredProxies(ctx, configs)
 	_ = s.sdk.LogInfo(ctx, fmt.Sprintf(
-		"reverse-proxy: registered version=%q proxies=%d diagnostics=%d",
+		"revproxy: registered version=%q proxies=%d diagnostics=%d",
 		pluginVersion,
 		len(configs),
 		len(diagnostics),
@@ -105,7 +105,7 @@ func controlRoutes() []arupa.Route {
 
 func requireRegistration(operation string, result arupa.RegistrationResult, err error) error {
 	if err != nil {
-		return fmt.Errorf("reverse-proxy: %s: %w", operation, err)
+		return fmt.Errorf("revproxy: %s: %w", operation, err)
 	}
 	if result.Successful() {
 		return nil
@@ -114,7 +114,7 @@ func requireRegistration(operation string, result arupa.RegistrationResult, err 
 	if details == "" {
 		details = fmt.Sprintf("degraded=%t failures=%v", result.Degraded, result.Failures)
 	}
-	return fmt.Errorf("reverse-proxy: %s: %s", operation, details)
+	return fmt.Errorf("revproxy: %s: %s", operation, details)
 }
 
 func (s *reverseProxyService) registerProxy(ctx context.Context, config proxyConfig) []registrationIssue {
@@ -241,7 +241,7 @@ func (s *reverseProxyService) logRegistrationIssue(ctx context.Context, name str
 
 func (s *reverseProxyService) warnf(ctx context.Context, format string, args ...any) {
 	if s.sdk != nil {
-		_ = s.sdk.LogWarn(ctx, "reverse-proxy: "+fmt.Sprintf(format, args...))
+		_ = s.sdk.LogWarn(ctx, "revproxy: "+fmt.Sprintf(format, args...))
 	}
 }
 

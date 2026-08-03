@@ -11,7 +11,7 @@ const config = {
 			strict: true
 		}),
 		paths: {
-			base: '/reverse-proxy/pages'
+			base: '/revproxy/pages'
 		},
 		prerender: {
 			handleHttpError: ({ path, message }) => {

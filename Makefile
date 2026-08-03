@@ -3,7 +3,7 @@ PLUGIN_DIR ?= $(CURDIR)/plugins
 
 PLUGIN_NAME := $(shell awk -F': *' '$$1 == "Name" { print $$2; exit }' info.yaml)
 PLUGIN_VERSION := $(shell awk -F': *' '$$1 == "Version" { print $$2; exit }' info.yaml)
-PLUGIN_BINARY := reverse-proxy.wasm
+PLUGIN_BINARY := revproxy.wasm
 PACKAGE_WORKDIR := $(abspath $(DIST_DIR))/reverse_proxy_pkg
 LD_FLAGS := -X main.pluginVersion=$(PLUGIN_VERSION)
 

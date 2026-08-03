@@ -2,8 +2,8 @@ import * as m from '$lib/paraglide/messages.js';
 import { getLocale } from '$lib/paraglide/runtime.js';
 import type { ProxiesPayload, ProxyConfig, ProxyView } from './types';
 
-const PROXIES_API = '/reverse-proxy/api/proxies';
-const CHECK_API = '/reverse-proxy/api/check';
+const PROXIES_API = '/revproxy/api/proxies';
+const CHECK_API = '/revproxy/api/check';
 
 interface Envelope<T> {
 	success: boolean;

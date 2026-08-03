@@ -44,9 +44,9 @@
 </script>
 
 {#if proxies.length === 0}
-	<section class="surface grid min-h-80 place-items-center p-8 text-center">
+	<section class="card card-border grid min-h-80 place-items-center bg-base-100 p-8 text-center shadow-sm">
 		<div class="max-w-sm">
-			<div class="mx-auto mb-5 grid size-16 place-items-center rounded-2xl bg-primary/10 text-primary">
+			<div class="mx-auto mb-5 grid size-16 place-items-center rounded-box bg-primary/10 text-primary">
 				<Icon name="route" size={32} />
 			</div>
 			<h2 class="text-xl font-bold">{m.empty_title({}, localeOptions)}</h2>
@@ -60,9 +60,9 @@
 {:else}
 	<div class="grid gap-4 xl:grid-cols-2">
 		{#each proxies as proxy (proxy.name)}
-			<article class="surface overflow-hidden">
+			<article class="card card-border overflow-hidden bg-base-100 shadow-sm">
 				<div class="flex items-start gap-4 p-5 sm:p-6">
-					<div class="grid size-11 shrink-0 place-items-center rounded-xl bg-secondary/12 text-secondary">
+					<div class="grid size-11 shrink-0 place-items-center rounded-box bg-secondary/12 text-secondary">
 						<Icon name="server" size={22} />
 					</div>
 					<div class="min-w-0 flex-1">
