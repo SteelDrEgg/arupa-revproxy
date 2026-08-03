@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+	themes: false;
+}
+
+/*
+ * /assets/css/scheme.css is loaded after this bundle and overrides these
+ * fallback values. The fallback only keeps standalone development readable.
+ */
+@layer base {
+	body.light {
+		--color-base-100: oklch(100% 0 0);
+		--color-base-200: oklch(98% 0 0);
+		--color-base-300: oklch(95% 0 0);
+		--color-base-content: oklch(21% 0.006 285.885);
+		--color-primary: oklch(48% 0.243 264.376);
+		--color-primary-content: oklch(93% 0.034 272.788);
+		--color-secondary: oklch(42% 0.199 265.638);
+		--color-secondary-content: oklch(97% 0.014 254.604);
+		--color-accent: oklch(76% 0.177 163.223);
+		--color-accent-content: oklch(38% 0.063 188.416);
+		--color-neutral: oklch(37% 0.013 285.805);
+		--color-neutral-content: oklch(96% 0.001 286.375);
+		--color-info: oklch(62% 0.214 259.815);
+		--color-info-content: oklch(29% 0.066 243.157);
+		--color-success: oklch(72% 0.219 149.579);
+		--color-success-content: oklch(37% 0.077 168.94);
+		--color-warning: oklch(85% 0.199 91.936);
+		--color-warning-content: oklch(41% 0.112 45.904);
+		--color-error: oklch(63% 0.237 25.331);
+		--color-error-content: oklch(25% 0.092 26.042);
+		--radius-selector: 0.5rem;
+		--radius-field: 0.25rem;
+		--radius-box: 0.5rem;
+		--size-selector: 0.25rem;
+		--size-field: 0.21875rem;
+		--border: 1px;
+		--depth: 1;
+		--noise: 0;
+	}
+
+	body.dark {
+		--color-base-100: oklch(0.2161 0.0061 303.89);
+		--color-base-200: oklch(0.1456 0.0028 303.89);
+		--color-base-300: oklch(0.267 0.0058 303.89);
+		--color-base-content: oklch(97.747% 0.007 106.545);
+		--color-primary: oklch(0.7375 0.1677 303.89 / 0.2);
+		--color-primary-content: oklch(0.7375 0.1677 303.89);
+		--color-secondary: oklch(0.7375 0.1677 303.89 / 0.5);
+		--color-secondary-content: color-mix(in oklab, var(--color-secondary) 30%, var(--color-base-100));
+		--color-accent: oklch(83.392% 0.124 66.558);
+		--color-accent-content: oklch(16.678% 0.024 66.558);
+		--color-neutral: oklch(0.267 0.0037 303.89);
+		--color-neutral-content: oklch(0.7071 0.0027 303.89);
+		--color-info: oklch(0.6271 0.1699 248.3);
+		--color-info-content: oklch(17.652% 0.018 212.846);
+		--color-success: oklab(0.627052 -0.145969 0.0869672);
+		--color-success-content: oklch(0% 0 0);
+		--color-warning: oklab(0.68064 0.0348215 0.137956);
+		--color-warning-content: oklch(19.106% 0.026 112.757);
+		--color-error: oklch(0.6271 0.1699 25.79);
+		--color-error-content: oklch(13.644% 0.041 24.43);
+		--radius-selector: 0.5rem;
+		--radius-field: 0.5rem;
+		--radius-box: 0.5rem;
+		--size-selector: 0.25rem;
+		--size-field: 0.21875rem;
+		--border: 1px;
+		--depth: 1;
+		--noise: 0;
+	}
+
+	html,
+	body {
+		min-width: 20rem;
+		min-height: 100%;
+	}
+
+	body {
+		margin: 0;
+	}
+
+	button,
+	select,
+	input {
+		font: inherit;
+	}
+}
+
+@layer components {
+	.surface {
+		@apply rounded-2xl border border-base-300 bg-base-100 shadow-sm;
+	}
+
+	.field-label {
+		@apply mb-1.5 block text-sm font-semibold text-base-content;
+	}
+
+	.field-help {
+		@apply mt-1.5 text-xs leading-relaxed text-base-content/60;
+	}
+}

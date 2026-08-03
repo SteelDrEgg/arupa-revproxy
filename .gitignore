@@ -1,0 +1,7 @@
+/dist/
+/plugins/
+/ui/.svelte-kit/
+/ui/build/
+/ui/node_modules/
+
+**/_test.go

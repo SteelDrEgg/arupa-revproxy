@@ -1,0 +1,6 @@
+Name: revproxy
+Version: 0.1.0
+Type: wasm
+ContractVersion: 2
+Command: $PLUGIN_ROOT/reverse-proxy.wasm
+DisplayName: RevProxy
