@@ -1,0 +1,101 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out tag
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify tag belongs to main or master
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for branch in main master; do
+            branch_ref="refs/remotes/origin/${branch}"
+            if git show-ref --verify --quiet "${branch_ref}" &&
+              git merge-base --is-ancestor "${GITHUB_SHA}" "${branch_ref}"; then
+              echo "Release tag ${GITHUB_REF_NAME} is on ${branch}."
+              exit 0
+            fi
+          done
+
+          echo "::error::Tag ${GITHUB_REF_NAME} is not on main or master."
+          exit 1
+
+      - name: Set version from tag
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          version="${GITHUB_REF_NAME#v}"
+          if [[ ! "${version}" =~ ^[0-9A-Za-z][0-9A-Za-z._+-]*$ ]]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not contain a valid version after v."
+            exit 1
+          fi
+          if [[ "$(grep -c '^Version:' info.yaml)" -ne 1 ]]; then
+            echo "::error::info.yaml must contain exactly one Version field."
+            exit 1
+          fi
+
+          sed -i -E "s/^Version:.*$/Version: ${version}/" info.yaml
+          test "$(awk -F': *' '$1 == "Version" { print $2 }' info.yaml)" = "${version}"
+
+          echo "VERSION=${version}" >> "${GITHUB_ENV}"
+          echo "Building ${GITHUB_REF_NAME} with info.yaml Version: ${version}."
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm --prefix ui ci
+
+      - name: Package
+        run: make package
+
+      - name: Verify package version
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          packaged_version="$(unzip -p plugins/revproxy.plg info.yaml | awk -F': *' '$1 == "Version" { print $2 }')"
+          test "${packaged_version}" = "${VERSION}"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            plugins/revproxy.plg \
+            --verify-tag \
+            --generate-notes \
+            --title "${GITHUB_REF_NAME}"

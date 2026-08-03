@@ -1,5 +1,5 @@
 Name: revproxy
-Version: 0.1.0
+Version: dev
 Type: wasm
 ContractVersion: 2
 Command: $PLUGIN_ROOT/revproxy.wasm
