@@ -114,10 +114,11 @@
 				{/if}
 
 				<div class="flex flex-wrap justify-end gap-2 p-4 sm:px-6">
-					<button class="btn btn-ghost btn-sm gap-1.5" type="button" disabled={working === proxy.name} onclick={() => run(proxy, 'check')}>
-						<span class:animate-spin={working === proxy.name && action === 'check'}><Icon name="refresh" size={16} /></span>
-						{working === proxy.name && action === 'check' ? m.checking({}, localeOptions) : m.check_conflicts({}, localeOptions)}
-					</button>
+					<!-- This button reregisters route -->
+<!--					<button class="btn btn-ghost btn-sm gap-1.5" type="button" disabled={working === proxy.name} onclick={() => run(proxy, 'check')}>-->
+<!--						<span class:animate-spin={working === proxy.name && action === 'check'}><Icon name="refresh" size={16} /></span>-->
+<!--						{working === proxy.name && action === 'check' ? m.checking({}, localeOptions) : m.check_conflicts({}, localeOptions)}-->
+<!--					</button>-->
 					<button class="btn btn-ghost btn-sm gap-1.5" type="button" disabled={working === proxy.name} onclick={() => onEdit(proxy)}>
 						<Icon name="edit" size={16} /> {m.edit({}, localeOptions)}
 					</button>
