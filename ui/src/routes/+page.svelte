@@ -128,7 +128,7 @@
 <div class="min-h-screen bg-base-200 text-base-content">
 	{#if mode === 'list'}
 		<main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-			<section class="mb-7 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+			<section class="relative mb-7 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
 				<div class="max-w-2xl">
 					<div class="mb-3 flex items-center gap-2 text-sm font-medium text-primary">
 						<Icon name="route" size={17} />
@@ -137,7 +137,7 @@
 					<h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{m.product_name({}, localeOptions)}</h1>
 					<p class="mt-3 max-w-xl text-base leading-7 text-base-content/60">{m.product_subtitle({}, localeOptions)}</p>
 				</div>
-				<button class="btn btn-primary self-start gap-2 sm:self-auto" type="button" onclick={openNew}>
+				<button class="btn btn-primary self-start gap-2 sm:self-auto absolute top-0 right-0" type="button" onclick={openNew}>
 					<Icon name="plus" size={18} />
 					{m.new_proxy({}, localeOptions)}
 				</button>
