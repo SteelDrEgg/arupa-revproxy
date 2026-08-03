@@ -4,4 +4,4 @@
 /ui/build/
 /ui/node_modules/
 
-**/_test.go
+**/*_test.go
